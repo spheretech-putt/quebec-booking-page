@@ -11,6 +11,7 @@
       --pink: #ff2f91;
       --cyan: #27e7ff;
       --purple: #8a45ff;
+      --green: #5cf58a;
       --ink: #090910;
       --panel: #151522;
       --muted: #c6c6d4;
@@ -38,14 +39,13 @@
       border-radius: 22px;
       margin-bottom: 22px;
     }
-    .brand {
-      font-weight: 900;
-      letter-spacing: .1em;
-      font-size: clamp(2rem, 8vw, 3.5rem);
-      line-height: 1.1;
-      text-shadow: 0 0 18px #ff2f91, 0 0 28px #8a45ff;
+    .brand-logo {
+      display: block;
+      width: clamp(150px, 42vw, 220px);
+      height: auto;
+      margin: 0 auto;
+      filter: drop-shadow(0 0 16px #ff2f91) drop-shadow(0 0 24px #8a45ff);
     }
-    .brand span { color: var(--pink); }
     .hero h1 {
       font-size: clamp(1.2rem, 4vw, 1.8rem);
       margin: 14px 0 5px;
@@ -79,41 +79,28 @@
         radial-gradient(circle at 20% 25%, #ff2f9180, transparent 30%),
         radial-gradient(circle at 80% 75%, #27e7ff70, transparent 32%),
         linear-gradient(135deg, #201337, #080a18);
+      background-size: cover;
+      background-position: center;
     }
-    .visual::before,
-    .visual::after {
-      content: "";
-      position: absolute;
-      width: 150px;
-      height: 150px;
-      border: 2px solid #ffffff30;
-      border-radius: 50%;
-      transform: rotate(35deg);
-      box-shadow: 0 0 25px #8a45ff66;
+    #spheretech .visual {
+      background-image: linear-gradient(0deg, #090910a8, #09091030), url("Spheretech-banner.jpg");
     }
-    .visual::after {
-      width: 220px;
-      height: 220px;
-      transform: rotate(-22deg);
-      border-color: #ff2f9140;
+    #centropolis .visual {
+      background-image: linear-gradient(0deg, #090910a8, #09091030), url("Centropolis-banner.jpg");
     }
-    .visual strong {
+    #centre-ville .visual {
+      background-image: linear-gradient(0deg, #090910a8, #09091030), url("Centreville-banner.jpg");
+    }
+    .visual h2 {
       position: relative;
       z-index: 1;
-      font-size: 1.45rem;
+      margin: 0;
+      font-size: clamp(1.6rem, 4vw, 2rem);
       letter-spacing: .08em;
-      text-shadow: 0 0 12px var(--pink);
+      text-transform: uppercase;
+      text-shadow: 0 2px 8px #000, 0 0 12px var(--pink);
     }
     .content { padding: 20px; }
-    .location h2 {
-      margin: 0 0 3px;
-      font-size: 1.5rem;
-    }
-    .sub {
-      color: var(--cyan);
-      font-weight: 700;
-      margin: 0 0 14px;
-    }
     .info {
       display: grid;
       gap: 9px;
@@ -132,6 +119,9 @@
       font-weight: bold;
     }
     .info a { color: inherit; }
+    .info address { font-style: normal; }
+    .info address a { color: var(--green); }
+    .info address a:hover { text-decoration-thickness: 2px; }
     .price {
       background: linear-gradient(90deg, #2b1230, #161727);
       border: 1px solid var(--pink);
@@ -151,23 +141,6 @@
       font-size: .9rem;
       color: var(--muted);
     }
-    .hours {
-      background: #0c0c16;
-      border: 1px solid #343044;
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin: 0 0 16px;
-    }
-    .hours h3 {
-      margin: 0 0 6px;
-      font-size: 1rem;
-      color: var(--cyan);
-    }
-    .hours p {
-      margin: 0;
-      color: var(--muted);
-      font-size: .94rem;
-    }
     .actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -186,10 +159,20 @@
       color: #fff;
       background: linear-gradient(90deg, #ff2f91, #a83dff);
       border: 1px solid transparent;
+      transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px #ff2f9166;
+      filter: brightness(1.12);
     }
     .btn.secondary {
       background: #10101b;
       border-color: #4b4760;
+    }
+    .btn.secondary:hover {
+      border-color: var(--cyan);
+      box-shadow: 0 6px 18px #27e7ff40;
     }
     .btn:focus-visible,
     .info a:focus-visible,
@@ -212,77 +195,67 @@
     @media (min-width: 700px) {
       .visual { height: 190px; }
       .content { padding: 24px; }
-      .actions { grid-template-columns: repeat(3, 1fr); }
+      .actions { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 360px) {
       .actions { grid-template-columns: 1fr; }
       .visual { height: 125px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .btn { transition: none; }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header class="hero">
-      <div class="brand" aria-label="Putting Edge">PUTTING <span>EDGE</span></div>
-      <p>Glow-in-the-dark mini golf and arcades. Choose a location and book your visit.</p>
+      <img class="brand-logo" src="Putting-Edge-Quebec-Logo.jpeg" alt="Putting Edge">
       <h1>Quebec Locations</h1>
     </header>
     <main class="cards">
       <section class="location" id="spheretech" aria-labelledby="spheretech-title">
-        <div class="visual" aria-hidden="true"><strong>VILLE SAINT-LAURENT · SPHERETECH</strong></div>
+        <div class="visual"><h2 id="spheretech-title">Ville Saint-Laurent — Spheretech</h2></div>
         <div class="content">
-          <h2 id="spheretech-title">Ville Saint-Laurent — Spheretech</h2>
-          <p class="sub">3500, boul. de la Côte-Vertu · Suite 140</p>
           <div class="info">
-            <div><span class="ico" aria-hidden="true">⌖</span><address>3500 Boul. De La Cote-Vertu, Suite 140, Saint-Laurent, Quebec H4R 2X7</address></div>
+            <div><span class="ico" aria-hidden="true">⌖</span><address><a href="https://www.google.com/maps/search/?api=1&amp;query=3500+Boul+De+La+Cote-Vertu+Suite+140+Saint-Laurent+Quebec+H4R+2X7" target="_blank" rel="noopener noreferrer">3500 Boul. De La Cote-Vertu, Suite 140, Saint-Laurent, Quebec H4R 2X7</a></address></div>
             <div><span class="ico" aria-hidden="true">☎</span><a href="tel:+15144393310">(514) 439-3310</a></div>
             <div><span class="ico" aria-hidden="true">✉</span><a href="mailto:spheretech@puttingedge.com">spheretech@puttingedge.com</a></div>
           </div>
           <div class="price"><strong>Admission: $18.58 per person</strong><span>Includes tax and online booking fee. Paid admission is required to enter the golf course.</span></div>
-          <div class="hours"><h3>Regular Hours</h3><p>Mon–Thu: 3 pm–10 pm<br>Fri: 3 pm–12 am<br>Sat: 10 am–12 am<br>Sun: 11 am–7 pm</p></div>
           <div class="actions">
             <a class="btn" href="https://bookings.clubspeed.com/PEE_3/PESaintLaurent">Book Now</a>
-            <a class="btn secondary" href="https://www.google.com/maps/search/?api=1&amp;query=3500+Boul+De+La+Cote-Vertu+Suite+140+Saint-Laurent+Quebec+H4R+2X7">Directions</a>
             <a class="btn secondary" href="https://www.puttingedge.com/locations/spheretech/">Official Page</a>
           </div>
           <p class="note">Last tee-off is one hour before closing. Reservations are recommended; walk-ins are welcome subject to availability.</p>
         </div>
       </section>
       <section class="location" id="centropolis" aria-labelledby="centropolis-title">
-        <div class="visual" aria-hidden="true"><strong>LAVAL · CENTROPOLIS</strong></div>
+        <div class="visual"><h2 id="centropolis-title">Laval — Centropolis</h2></div>
         <div class="content">
-          <h2 id="centropolis-title">Laval — Centropolis</h2>
-          <p class="sub">105, Promenade du Centropolis · Laval</p>
           <div class="info">
-            <div><span class="ico" aria-hidden="true">⌖</span><address>105 Promenade du Centropolis, Laval, Quebec H7T 0B3</address></div>
+            <div><span class="ico" aria-hidden="true">⌖</span><address><a href="https://www.google.com/maps/search/?api=1&amp;query=105+Promenade+du+Centropolis+Laval+Quebec+H7T+0B3" target="_blank" rel="noopener noreferrer">105 Promenade du Centropolis, Laval, Quebec H7T 0B3</a></address></div>
             <div><span class="ico" aria-hidden="true">☎</span><a href="tel:+14506813334">(450) 681-3334</a></div>
             <div><span class="ico" aria-hidden="true">✉</span><a href="mailto:centropolis@puttingedge.com">centropolis@puttingedge.com</a></div>
           </div>
           <div class="price"><strong>Admission: $18.58 per person</strong><span>Includes tax and online booking fee. Paid admission is required to enter the golf course.</span></div>
-          <div class="hours"><h3>Regular Hours</h3><p>Mon–Wed: 3 pm–10 pm<br>Thu: 3 pm–11 pm<br>Fri: 3 pm–12 am<br>Sat: 10 am–12 am<br>Sun: 11 am–7 pm</p></div>
           <div class="actions">
             <a class="btn" href="https://bookings.clubspeed.com/PEE_2/PECentropolis">Book Now</a>
-            <a class="btn secondary" href="https://www.google.com/maps/search/?api=1&amp;query=105+Promenade+du+Centropolis+Laval+Quebec+H7T+0B3">Directions</a>
             <a class="btn secondary" href="https://www.puttingedge.com/locations/centropolis/">Official Page</a>
           </div>
           <p class="note">Last tee-off is one hour before closing. Reservations are recommended; walk-ins are welcome subject to availability.</p>
         </div>
       </section>
       <section class="location" id="centre-ville" aria-labelledby="centre-ville-title">
-        <div class="visual" aria-hidden="true"><strong>MONTRÉAL · CENTRE-VILLE</strong></div>
+        <div class="visual"><h2 id="centre-ville-title">Montréal — Centre-Ville</h2></div>
         <div class="content">
-          <h2 id="centre-ville-title">Montréal — Centre-Ville</h2>
-          <p class="sub">1259, rue Guy · Montréal</p>
           <div class="info">
-            <div><span class="ico" aria-hidden="true">⌖</span><address>1259 Rue Guy, Montreal, Quebec H3H 2K5</address></div>
+            <div><span class="ico" aria-hidden="true">⌖</span><address><a href="https://www.google.com/maps/search/?api=1&amp;query=1259+Rue+Guy+Montreal+Quebec+H3H+2K5" target="_blank" rel="noopener noreferrer">1259 Rue Guy, Montreal, Quebec H3H 2K5</a></address></div>
             <div><span class="ico" aria-hidden="true">☎</span><a href="tel:+15145078106">(514) 507-8106</a></div>
             <div><span class="ico" aria-hidden="true">✉</span><a href="mailto:centreville@puttingedge.com">centreville@puttingedge.com</a></div>
           </div>
           <div class="price"><strong>Admission: $18.58 per person</strong><span>Includes tax and online booking fee. Paid admission is required to enter the golf course.</span></div>
-          <div class="hours"><h3>Regular Hours</h3><p>Mon–Wed: 3 pm–11 pm<br>Thu–Fri: 3 pm–12 am<br>Sat: 10 am–12 am<br>Sun: 11 am–11 pm</p></div>
           <div class="actions">
             <a class="btn" href="https://bookings.clubspeed.com/PEE_1/PECentreville">Book Now</a>
-            <a class="btn secondary" href="https://www.google.com/maps/search/?api=1&amp;query=1259+Rue+Guy+Montreal+Quebec+H3H+2K5">Directions</a>
             <a class="btn secondary" href="https://www.puttingedge.com/locations/centre-ville/">Official Page</a>
           </div>
           <p class="note">Last tee-off is one hour before closing. Reservations are recommended; walk-ins are welcome subject to availability.</p>
