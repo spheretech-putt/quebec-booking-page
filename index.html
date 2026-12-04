@@ -64,6 +64,11 @@
       margin: 0;
       max-width: 600px;
     }
+    .hero .hero-tagline {
+      color: var(--pink);
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      font-weight: 700;
+    }
     .cards {
       display: flex;
       flex-direction: column;
@@ -159,6 +164,7 @@
       flex-direction: column;
       gap: 3px;
     }
+    .common-info { margin: 22px 0; }
     .price strong {
       font-size: 1.2rem;
       color: var(--pink);
@@ -253,7 +259,8 @@
       <img class="brand-logo" src="Putting-Edge-Quebec-Logo.jpeg" alt="Putting Edge">
       <div class="hero-copy">
         <h1>Quebec Locations</h1>
-        <p>Choose a location and book your visit.</p>
+        <p class="hero-tagline">Glow-in-the-dark mini golf &amp; arcade</p>
+        <p>Choose one of our 3 locations and book your visit.</p>
       </div>
     </header>
     <main class="cards">
@@ -265,12 +272,10 @@
             <div><span class="ico" aria-hidden="true">☎</span><a href="tel:+15144393310">(514) 439-3310</a></div>
             <div><span class="ico" aria-hidden="true">✉</span><a href="mailto:spheretech@puttingedge.com">spheretech@puttingedge.com</a></div>
           </div>
-          <div class="price"><strong>Admission: $18.58 per person</strong><span>Includes tax and online booking fee. All online sales are final. Paid admission is required to enter the golf course.</span></div>
           <div class="actions">
             <a class="btn" href="https://bookings.clubspeed.com/PEE_3/PESaintLaurent">Book Now</a>
             <a class="btn secondary" href="https://www.puttingedge.com/locations/spheretech/">Official Page</a>
           </div>
-          <p class="note">Last tee-off is one hour before closing. Reservations are recommended; walk-ins are welcome subject to availability.</p>
         </div>
       </section>
       <section class="location" id="centropolis" aria-labelledby="centropolis-title">
@@ -281,31 +286,32 @@
             <div><span class="ico" aria-hidden="true">☎</span><a href="tel:+14506813334">(450) 681-3334</a></div>
             <div><span class="ico" aria-hidden="true">✉</span><a href="mailto:centropolis@puttingedge.com">centropolis@puttingedge.com</a></div>
           </div>
-          <div class="price"><strong>Admission: $18.58 per person</strong><span>Includes tax and online booking fee. All online sales are final. Paid admission is required to enter the golf course.</span></div>
           <div class="actions">
             <a class="btn" href="https://bookings.clubspeed.com/PEE_2/PECentropolis">Book Now</a>
             <a class="btn secondary" href="https://www.puttingedge.com/locations/centropolis/">Official Page</a>
           </div>
-          <p class="note">Last tee-off is one hour before closing. Reservations are recommended; walk-ins are welcome subject to availability.</p>
         </div>
       </section>
       <section class="location" id="centre-ville" aria-labelledby="centre-ville-title">
-        <div class="visual"><h2 id="centre-ville-title">Montréal — Centre-Ville</h2></div>
+        <div class="visual"><h2 id="centre-ville-title">Montreal — Centre-Ville</h2></div>
         <div class="content">
           <div class="info">
             <div><span class="ico" aria-hidden="true">⌖</span><address><a href="https://www.google.com/maps/search/?api=1&amp;query=1259+Rue+Guy+Montreal+Quebec+H3H+2K5" target="_blank" rel="noopener noreferrer">1259 Rue Guy, Montreal, Quebec H3H 2K5</a></address></div>
             <div><span class="ico" aria-hidden="true">☎</span><a href="tel:+15145078106">(514) 507-8106</a></div>
             <div><span class="ico" aria-hidden="true">✉</span><a href="mailto:centreville@puttingedge.com">centreville@puttingedge.com</a></div>
           </div>
-          <div class="price"><strong>Admission: $18.58 per person</strong><span>Includes tax and online booking fee. All online sales are final. Paid admission is required to enter the golf course.</span></div>
           <div class="actions">
             <a class="btn" href="https://bookings.clubspeed.com/PEE_1/PECentreville">Book Now</a>
             <a class="btn secondary" href="https://www.puttingedge.com/locations/centre-ville/">Official Page</a>
           </div>
-          <p class="note">Last tee-off is one hour before closing. Reservations are recommended; walk-ins are welcome subject to availability.</p>
         </div>
       </section>
     </main>
+    <aside class="price common-info" aria-label="Admission and booking information">
+      <strong>Admission: $18.58 per person</strong>
+      <span>Includes tax and online booking fee. All online sales are final. Paid admission is required to enter the golf course.</span>
+      <p class="note">Last tee-off is one hour before closing. Reservations are recommended; walk-ins are welcome subject to availability.</p>
+    </aside>
     <footer class="foot">
       <a href="https://www.puttingedge.com/">PuttingEdge.com</a>
     </footer>
