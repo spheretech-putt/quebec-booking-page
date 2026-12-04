@@ -34,27 +34,14 @@
       padding: 20px 16px 48px;
     }
     .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-      align-items: center;
-      gap: 20px;
       text-align: center;
-      padding: 18px 24px;
+      padding: 24px;
       background: radial-gradient(ellipse at 20% 20%, #261d3a 0%, #151522 52%, #0d0d16 100%);
       border: 1px solid #343044;
       border-radius: 22px;
       margin-bottom: 22px;
     }
-    .brand-logo {
-      display: block;
-      width: 112px;
-      height: 112px;
-      grid-column: 1;
-      object-fit: contain;
-      filter: drop-shadow(0 8px 14px #0008);
-    }
     .hero-copy {
-      grid-column: 2;
       min-width: 0;
       text-align: center;
     }
@@ -65,7 +52,7 @@
     }
     .hero p {
       color: var(--muted);
-      margin: 0;
+      margin: 0 auto;
       max-width: 600px;
     }
     .hero .hero-tagline {
@@ -233,6 +220,14 @@
       font-size: .85rem;
       padding: 25px 5px 0;
     }
+    .foot-logo {
+      display: block;
+      width: 112px;
+      height: 112px;
+      object-fit: contain;
+      margin: 0 auto 10px;
+      filter: drop-shadow(0 4px 8px #0008);
+    }
     .foot a { color: var(--cyan); }
     @media (min-width: 700px) {
       .visual { height: 190px; }
@@ -240,15 +235,7 @@
       .actions { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 520px) {
-      .hero {
-        grid-template-columns: 56px minmax(0, 1fr) 56px;
-        gap: 8px;
-        padding: 14px;
-      }
-      .brand-logo {
-        width: 56px;
-        height: 56px;
-      }
+      .hero { padding: 20px 14px; }
       .hero h1 { font-size: clamp(1.3rem, 5vw, 1.6rem); }
     }
     @media (max-width: 360px) {
@@ -264,7 +251,6 @@
 <body>
   <div class="wrap">
     <header class="hero">
-      <img class="brand-logo" src="Putting-Edge-Quebec-Logo.jpeg" alt="Putting Edge Quebec">
       <div class="hero-copy">
         <h1>Quebec Locations</h1>
         <p class="hero-tagline">Glow-in-the-dark mini golf &amp; arcade</p>
@@ -321,6 +307,9 @@
       <p class="note">Last tee-off is one hour before closing. Reservations are recommended; walk-ins are welcome subject to availability.</p>
     </aside>
     <footer class="foot">
+      <a href="https://www.puttingedge.com/" aria-label="Putting Edge home">
+        <img class="foot-logo" src="Putting-Edge-Quebec-Logo.jpeg" alt="Putting Edge Quebec">
+      </a>
       <a href="https://www.puttingedge.com/">PuttingEdge.com</a>
     </footer>
   </div>
