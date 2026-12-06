@@ -6,6 +6,9 @@
   <meta name="theme-color" content="#090910">
   <title>Putting Edge | Quebec Locations</title>
   <meta name="description" content="Discover Putting Edge's three Quebec locations: Spheretech, Centropolis and Centre-Ville. Book your glow-in-the-dark mini-golf visit.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Montserrat:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --pink: #ff2f91;
@@ -15,6 +18,11 @@
       --panel: #151522;
       --muted: #c6c6d4;
       --white: #fff;
+      --intro-background:
+        radial-gradient(ellipse at 16% 0%, #ff2f9138, transparent 48%),
+        radial-gradient(ellipse at 88% 100%, #27e7ff30, transparent 46%),
+        radial-gradient(ellipse at 55% 40%, #8a45ff26, transparent 62%),
+        linear-gradient(135deg, #171323, #090910 78%);
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -24,25 +32,63 @@
         radial-gradient(circle at 50% 0%, #24172f 0, transparent 360px),
         var(--ink);
       color: var(--white);
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: "Montserrat", Arial, Helvetica, sans-serif;
       line-height: 1.5;
+    }
+    .hero h1,
+    .visual h2,
+    .price strong,
+    .location-nav a,
+    .language-switch,
+    .good-to-know h2,
+    .btn {
+      font-family: "Fjalla One", sans-serif;
+      font-weight: 400;
     }
     .wrap {
       max-width: 980px;
       margin: auto;
       padding: 20px 16px 48px;
     }
+    .intro {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      margin-bottom: 22px;
+    }
     .hero {
+      position: relative;
       text-align: center;
       padding: 18px 24px 24px;
-      background:
-        radial-gradient(ellipse at 16% 0%, #ff2f9138, transparent 48%),
-        radial-gradient(ellipse at 88% 100%, #27e7ff30, transparent 46%),
-        radial-gradient(ellipse at 55% 40%, #8a45ff26, transparent 62%),
-        linear-gradient(135deg, #171323, #090910 78%);
+      background: var(--intro-background);
       border: 1px solid #343044;
       border-radius: 22px;
-      margin-bottom: 22px;
+    }
+    .language-switch {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      z-index: 1;
+      display: flex;
+      gap: 14px;
+    }
+    .language-switch button {
+      padding: 4px;
+      border: 0;
+      background: none;
+      color: #777582;
+      font: inherit;
+      cursor: pointer;
+    }
+    .language-switch button[aria-pressed="true"] {
+      color: var(--white);
+    }
+    .language-switch button[aria-pressed="false"]:hover {
+      color: var(--pink);
+    }
+    .language-switch button:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 3px;
     }
     .hero-logo {
       display: block;
@@ -50,8 +96,6 @@
       height: 122px;
       object-fit: contain;
       margin: 0 auto;
-      mix-blend-mode: screen;
-      opacity: .9;
     }
     .hero-copy {
       min-width: 0;
@@ -110,12 +154,6 @@
       border-radius: 20px;
       background: var(--panel);
       box-shadow: 0 8px 28px #0005;
-      transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
-    }
-    .location:hover {
-      border-color: #62566f;
-      box-shadow: 0 14px 34px #0007;
-      transform: translateY(-2px);
     }
     .visual {
       height: 155px;
@@ -167,22 +205,41 @@
       text-transform: uppercase;
       text-shadow: 0 2px 8px #000, 0 0 12px var(--pink);
     }
+    .visual h2 .area-name {
+      display: block;
+      margin-bottom: 2px;
+      font-size: .7em;
+      letter-spacing: .06em;
+    }
+    .visual h2 .location-name {
+      display: block;
+      font-size: 1.2em;
+    }
     .content { padding: 20px; }
     .info {
       display: grid;
       gap: 9px;
       margin: 0 0 17px;
       color: #f1f1f7;
+      font-size: .9rem;
     }
     .info div {
       display: flex;
       gap: 10px;
       align-items: flex-start;
+      transition: color .18s ease;
+    }
+    .info div:hover {
+      color: var(--cyan);
     }
     .ico {
       width: 22px;
       flex: 0 0 22px;
       color: var(--pink);
+      transition: color .18s ease;
+    }
+    .info div:hover .ico {
+      color: var(--cyan);
     }
     .ico svg {
       display: block;
@@ -194,19 +251,26 @@
       stroke-linejoin: round;
       stroke-width: 1.8;
     }
-    .info a { color: inherit; }
+    .info a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color .18s ease;
+    }
+    .info a:hover {
+      color: var(--cyan);
+      text-decoration: underline;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+    }
     .info address { font-style: normal; }
     .info address a { color: inherit; }
     .info address a:hover { text-decoration-thickness: 2px; }
     .price {
-      background:
-        radial-gradient(ellipse at 16% 0%, #ff2f9148, transparent 65%),
-        linear-gradient(120deg, #35182f, #191522);
-      border: 1px solid #ff2f9170;
-      box-shadow: 0 0 14px #ff2f9130;
-      border-radius: 12px;
+      background: var(--intro-background);
+      border: 1px solid #343044;
+      border-radius: 20px;
       padding: 14px;
-      margin: 0 0 22px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -231,10 +295,11 @@
       color: #f1e7f1;
     }
     .good-to-know {
+      margin-top: 20px;
       padding: 18px 20px;
       border: 1px solid #343044;
-      border-radius: 16px;
-      background: var(--panel);
+      border-radius: 20px;
+      background: var(--intro-background);
       color: var(--muted);
     }
     .good-to-know h2 {
@@ -316,83 +381,174 @@
 </head>
 <body>
   <div class="wrap">
-    <header class="hero">
-      <a href="https://www.puttingedge.com/" aria-label="Putting Edge home">
-        <img class="hero-logo" src="Putting-Edge-Quebec-Logo.jpeg" alt="Putting Edge Quebec">
-      </a>
-      <div class="hero-copy">
-        <h1>Quebec Locations</h1>
-        <p class="hero-tagline">Glow-in-the-dark mini golf &amp; arcades</p>
-      </div>
-      <nav class="location-nav" aria-label="Jump to a location">
-        <a href="#spheretech">Saint-Laurent</a>
-        <a href="#centropolis">Laval</a>
-        <a href="#centre-ville">Downtown Montreal</a>
-      </nav>
-    </header>
-    <aside class="price" aria-label="Admission and booking information">
-      <strong>Admission: $18.58 per person</strong>
-      <ul>
-        <li>Tax &amp; online booking fee included.</li>
-        <li>All online sales are final.</li>
-      </ul>
-    </aside>
+    <div class="intro">
+      <header class="hero">
+        <nav class="language-switch" aria-label="Choose language" data-i18n-aria-label="languageNavLabel">
+          <button type="button" data-language="en" aria-pressed="true">EN</button>
+          <button type="button" data-language="fr" aria-pressed="false">FR</button>
+        </nav>
+        <a href="https://www.puttingedge.com/" aria-label="Putting Edge home" data-i18n-aria-label="homeLink">
+          <img class="hero-logo" src="Putting-Edge-Quebec-Logo-transparent.png" alt="Putting Edge Quebec" data-i18n-alt="brandAlt">
+        </a>
+        <div class="hero-copy">
+          <h1 data-i18n="pageHeading">Quebec Locations</h1>
+          <p class="hero-tagline" data-i18n="tagline">Glow-in-the-dark mini golf &amp; arcades</p>
+        </div>
+        <nav class="location-nav" aria-label="Jump to a location" data-i18n-aria-label="locationNavLabel">
+          <a href="#spheretech">Saint-Laurent</a>
+          <a href="#centropolis">Laval</a>
+          <a href="#centre-ville" data-i18n="downtownMontreal">Downtown Montreal</a>
+        </nav>
+      </header>
+      <aside class="price" aria-label="Admission and booking information" data-i18n-aria-label="priceInfoLabel">
+        <strong data-i18n="admissionPrice">Admission: $18.58 per person</strong>
+        <ul>
+          <li data-i18n="bookingFee">Tax &amp; online booking fee included.</li>
+        </ul>
+      </aside>
+    </div>
     <main class="cards">
       <section class="location" id="spheretech" aria-labelledby="spheretech-title">
-        <div class="visual"><h2 id="spheretech-title">Ville Saint-Laurent<br>Spheretech</h2></div>
+        <div class="visual"><h2 id="spheretech-title"><span class="area-name" data-i18n="saintLaurent">Ville Saint-Laurent</span><span class="location-name">Spheretech</span></h2></div>
         <div class="content">
           <div class="info">
-            <div><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><address><a href="https://www.google.com/maps/search/?api=1&amp;query=3500+Boul+De+La+Cote-Vertu+Suite+140+Saint-Laurent+Quebec+H4R+2X7" target="_blank" rel="noopener noreferrer">3500 Boul. De La Cote-Vertu, Suite 140, Saint-Laurent, Quebec H4R 2X7</a></address></div>
+            <div><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><address><a href="https://www.google.com/maps/search/?api=1&amp;query=3500+Boul+De+La+Cote-Vertu+Suite+140+Saint-Laurent+QC+H4R+2X7" target="_blank" rel="noopener noreferrer" data-i18n="addressSaintLaurent">3500 Boul. De La Cote-Vertu, Suite 140, Saint-Laurent, QC H4R 2X7</a></address></div>
             <div><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.7L7.1 10a16 16 0 0 0 6 6l1.6-1.9a2 2 0 0 1 1.7-.6l3 .5a2 2 0 0 1 1.6 1.9Z"/></svg></span><a href="tel:+15144393310">(514) 439-3310</a></div>
             <div><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><a href="mailto:spheretech@puttingedge.com">spheretech@puttingedge.com</a></div>
           </div>
           <div class="actions">
-            <a class="btn" href="https://bookings.clubspeed.com/PEE_3/PESaintLaurent">Book Now</a>
-            <a class="btn secondary" href="https://www.puttingedge.com/locations/spheretech/">Official Page</a>
+            <a class="btn" href="https://bookings.clubspeed.com/PEE_3/PESaintLaurent" data-i18n="bookNow">Book Now</a>
+            <a class="btn secondary" href="https://www.puttingedge.com/locations/spheretech/" data-i18n="hoursInfo">Hours &amp; Info</a>
           </div>
         </div>
       </section>
       <section class="location" id="centropolis" aria-labelledby="centropolis-title">
-        <div class="visual"><h2 id="centropolis-title">Laval<br>Centropolis</h2></div>
+        <div class="visual"><h2 id="centropolis-title"><span class="area-name">Laval</span><span class="location-name">Centropolis</span></h2></div>
         <div class="content">
           <div class="info">
-            <div><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><address><a href="https://www.google.com/maps/search/?api=1&amp;query=105+Promenade+du+Centropolis+Laval+Quebec+H7T+0B3" target="_blank" rel="noopener noreferrer">105 Promenade du Centropolis, Laval, Quebec H7T 0B3</a></address></div>
+            <div><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><address><a href="https://www.google.com/maps/search/?api=1&amp;query=105+Promenade+du+Centropolis+Laval+QC+H7T+0B3" target="_blank" rel="noopener noreferrer" data-i18n="addressCentropolis">105 Promenade du Centropolis, Laval, QC H7T 0B3</a></address></div>
             <div><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.7L7.1 10a16 16 0 0 0 6 6l1.6-1.9a2 2 0 0 1 1.7-.6l3 .5a2 2 0 0 1 1.6 1.9Z"/></svg></span><a href="tel:+14506813334">(450) 681-3334</a></div>
             <div><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><a href="mailto:centropolis@puttingedge.com">centropolis@puttingedge.com</a></div>
           </div>
           <div class="actions">
-            <a class="btn" href="https://bookings.clubspeed.com/PEE_2/PECentropolis">Book Now</a>
-            <a class="btn secondary" href="https://www.puttingedge.com/locations/centropolis/">Official Page</a>
+            <a class="btn" href="https://bookings.clubspeed.com/PEE_2/PECentropolis" data-i18n="bookNow">Book Now</a>
+            <a class="btn secondary" href="https://www.puttingedge.com/locations/centropolis/" data-i18n="hoursInfo">Hours &amp; Info</a>
           </div>
         </div>
       </section>
       <section class="location" id="centre-ville" aria-labelledby="centre-ville-title">
-        <div class="visual"><h2 id="centre-ville-title">Downtown Montreal<br>Centre-Ville</h2></div>
+        <div class="visual"><h2 id="centre-ville-title"><span class="area-name" data-i18n="downtownMontreal">Downtown Montreal</span><span class="location-name">Centre-Ville</span></h2></div>
         <div class="content">
           <div class="info">
-            <div><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><address><a href="https://www.google.com/maps/search/?api=1&amp;query=1259+Rue+Guy+Montreal+Quebec+H3H+2K5" target="_blank" rel="noopener noreferrer">1259 Rue Guy, Montreal, Quebec H3H 2K5</a></address></div>
+            <div><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><address><a href="https://www.google.com/maps/search/?api=1&amp;query=1259+Rue+Guy+Montreal+QC+H3H+2K5" target="_blank" rel="noopener noreferrer" data-i18n="addressCentreVille">1259 Rue Guy, Montreal, QC H3H 2K5</a></address></div>
             <div><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.7L7.1 10a16 16 0 0 0 6 6l1.6-1.9a2 2 0 0 1 1.7-.6l3 .5a2 2 0 0 1 1.6 1.9Z"/></svg></span><a href="tel:+15145078106">(514) 507-8106</a></div>
             <div><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><a href="mailto:centreville@puttingedge.com">centreville@puttingedge.com</a></div>
           </div>
           <div class="actions">
-            <a class="btn" href="https://bookings.clubspeed.com/PEE_1/PECentreville">Book Now</a>
-            <a class="btn secondary" href="https://www.puttingedge.com/locations/centre-ville/">Official Page</a>
+            <a class="btn" href="https://bookings.clubspeed.com/PEE_1/PECentreville" data-i18n="bookNow">Book Now</a>
+            <a class="btn secondary" href="https://www.puttingedge.com/locations/centre-ville/" data-i18n="hoursInfo">Hours &amp; Info</a>
           </div>
         </div>
       </section>
     </main>
     <section class="good-to-know" aria-labelledby="good-to-know-title">
-      <h2 id="good-to-know-title">Good to know</h2>
+      <h2 id="good-to-know-title" data-i18n="goodToKnow">Good to know</h2>
       <ul>
-        <li>Reservations recommended; walk-ins welcome subject to availability.</li>
-        <li>Last tee-off is one hour before closing.</li>
-        <li>Paid admission is required to enter the golf course.</li>
-        <li>Putting Edge is a cash-less company. If you are not pre-booking, please be sure to bring a debit/credit card.</li>
+        <li data-i18n="reservations">Reservations recommended; walk-ins welcome subject to availability.</li>
+        <li data-i18n="lastTeeOff">Last tee-off is one hour before closing.</li>
+        <li data-i18n="admissionRequired">Paid admission is required to enter the golf course.</li>
+        <li data-i18n="salesFinal">All online sales are final.</li>
+        <li data-i18n="cashless">Putting Edge is a cash-less company. If you are not pre-booking, please be sure to bring a debit/credit card.</li>
       </ul>
     </section>
     <footer class="foot">
       <a href="https://www.puttingedge.com/">PuttingEdge.com</a>
     </footer>
   </div>
+  <script>
+    const translations = {
+      en: {
+        lang: "en-CA",
+        title: "Putting Edge | Quebec Locations",
+        description: "Discover Putting Edge's three Quebec locations: Spheretech, Centropolis and Centre-Ville. Book your glow-in-the-dark mini-golf visit.",
+        languageNavLabel: "Choose language",
+        homeLink: "Putting Edge home",
+        brandAlt: "Putting Edge Quebec",
+        pageHeading: "Quebec Locations",
+        tagline: "Glow-in-the-dark mini golf & arcades",
+        locationNavLabel: "Jump to a location",
+        downtownMontreal: "Downtown Montreal",
+        priceInfoLabel: "Admission and booking information",
+        admissionPrice: "Admission: $18.58 per person",
+        bookingFee: "Tax & online booking fee included.",
+        saintLaurent: "Ville Saint-Laurent",
+        addressSaintLaurent: "3500 Boul. De La Cote-Vertu, Suite 140, Saint-Laurent, QC H4R 2X7",
+        addressCentropolis: "105 Promenade du Centropolis, Laval, QC H7T 0B3",
+        addressCentreVille: "1259 Rue Guy, Montreal, QC H3H 2K5",
+        bookNow: "Book Now",
+        hoursInfo: "Hours & Info",
+        goodToKnow: "Good to know",
+        reservations: "Reservations recommended; walk-ins welcome subject to availability.",
+        lastTeeOff: "Last tee-off is one hour before closing.",
+        admissionRequired: "Paid admission is required to enter the golf course.",
+        salesFinal: "All online sales are final.",
+        cashless: "Putting Edge is a cash-less company. If you are not pre-booking, please be sure to bring a debit/credit card."
+      },
+      fr: {
+        lang: "fr-CA",
+        title: "Putting Edge | Nos établissements au Québec",
+        description: "Découvre les trois établissements Putting Edge au Québec : Spheretech, Centropolis et Centre-Ville. Réserve ta partie de mini-golf fluo.",
+        languageNavLabel: "Choisir la langue",
+        homeLink: "Accueil de Putting Edge",
+        brandAlt: "Putting Edge Québec",
+        pageHeading: "Nos établissements au Québec",
+        tagline: "Mini-golf fluo et arcades",
+        locationNavLabel: "Choisis ton établissement",
+        downtownMontreal: "Centre-ville de Montréal",
+        priceInfoLabel: "Tarifs et réservations",
+        admissionPrice: "Entrée : 18,58 $ par personne",
+        bookingFee: "Taxes et frais de réservation en ligne inclus.",
+        saintLaurent: "Ville Saint-Laurent",
+        addressSaintLaurent: "3500, boul. de la Côte-Vertu, bureau 140, Saint-Laurent, QC H4R 2X7",
+        addressCentropolis: "105, promenade du Centropolis, Laval, QC H7T 0B3",
+        addressCentreVille: "1259, rue Guy, Montréal, QC H3H 2K5",
+        bookNow: "Réserve ta partie",
+        hoursInfo: "Heures et infos",
+        goodToKnow: "Bon à savoir",
+        reservations: "On te recommande de réserver, mais tu peux aussi passer sans réservation, selon les dispos.",
+        lastTeeOff: "Le dernier départ se fait une heure avant la fermeture.",
+        admissionRequired: "L'accès au parcours de golf est réservé aux personnes ayant payé l'entrée.",
+        salesFinal: "Les ventes en ligne sont finales.",
+        cashless: "Putting Edge n'accepte pas l'argent comptant. Si tu ne réserves pas en ligne, pense à apporter une carte de débit ou de crédit."
+      }
+    };
+
+    function setLanguage(language) {
+      const selected = translations[language];
+      document.documentElement.lang = selected.lang;
+      document.title = selected.title;
+      document.querySelector('meta[name="description"]').content = selected.description;
+
+      document.querySelectorAll("[data-i18n]").forEach((element) => {
+        element.textContent = selected[element.dataset.i18n];
+      });
+      document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
+        element.setAttribute("aria-label", selected[element.dataset.i18nAriaLabel]);
+      });
+      document.querySelectorAll("[data-i18n-alt]").forEach((element) => {
+        element.alt = selected[element.dataset.i18nAlt];
+      });
+      document.querySelectorAll(".language-switch button").forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.language === language));
+      });
+    }
+
+    document.querySelectorAll(".language-switch button").forEach((button) => {
+      button.addEventListener("click", () => setLanguage(button.dataset.language));
+    });
+
+    const preferredLocale = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+    setLanguage(preferredLocale.toLowerCase().startsWith("fr") ? "fr" : "en");
+  </script>
 </body>
 </html>
