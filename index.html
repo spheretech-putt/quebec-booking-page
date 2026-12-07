@@ -282,6 +282,9 @@
       color: var(--white);
       font-weight: 700;
     }
+    .price .admission-pink {
+      color: var(--pink);
+    }
     .price ul,
     .good-to-know ul {
       margin: 0;
@@ -414,7 +417,7 @@
         </nav>
       </header>
       <aside class="price" aria-label="Admission and booking information" data-i18n-aria-label="priceInfoLabel">
-        <strong data-i18n="admissionPrice">Admission: $18.58 per person</strong>
+        <strong><span class="admission-pink" data-i18n="admissionLabel">Admission:</span> <span data-i18n="admissionAmount">$18.58</span> <span class="admission-pink" data-i18n="admissionPerPerson">per person</span></strong>
         <ul>
           <li data-i18n="bookingFee">Tax &amp; online booking fee included.</li>
         </ul>
@@ -491,8 +494,10 @@
         locationNavLabel: "Jump to a location",
         downtownMontreal: "Downtown Montreal",
         priceInfoLabel: "Admission and booking information",
-        admissionPrice: "Admission: $18.58 per person",
-        bookingFee: "Tax & online booking fee included.",
+        admissionLabel: "Admission:",
+        admissionAmount: "$18.58",
+        admissionPerPerson: "per person",
+        bookingFee: "Taxes & online booking fee included.",
         saintLaurent: "Saint-Laurent",
         addressSaintLaurent: "3500 Boul. De La Cote-Vertu, Suite 140, Saint-Laurent, QC H4R 2X7",
         addressCentropolis: "105 Promenade du Centropolis, Laval, QC H7T 0B3",
@@ -517,7 +522,9 @@
         locationNavLabel: "Choisis ton établissement",
         downtownMontreal: "Centre-ville de Montréal",
         priceInfoLabel: "Tarifs et réservations",
-        admissionPrice: "Entrée : 18,58 $ par personne",
+        admissionLabel: "Entrée :",
+        admissionAmount: "18,58 $",
+        admissionPerPerson: "par personne",
         bookingFee: "Taxes et frais de réservation en ligne inclus.",
         saintLaurent: "Ville Saint-Laurent",
         addressSaintLaurent: "3500, boul. de la Côte-Vertu, bureau 140, Saint-Laurent, QC H4R 2X7",
