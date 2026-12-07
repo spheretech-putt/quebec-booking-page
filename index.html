@@ -378,8 +378,21 @@
       .btn { transition: none; }
     }
   </style>
+  <!-- Google Tag Manager -->
+  <script>
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-NL5JCNP');
+  </script>
+  <!-- End Google Tag Manager -->
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NL5JCNP"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <div class="wrap">
     <div class="intro">
       <header class="hero">
@@ -387,15 +400,13 @@
           <button type="button" data-language="en" aria-pressed="true">EN</button>
           <button type="button" data-language="fr" aria-pressed="false">FR</button>
         </nav>
-        <a href="https://www.puttingedge.com/" aria-label="Putting Edge home" data-i18n-aria-label="homeLink">
-          <img class="hero-logo" src="Putting-Edge-Quebec-Logo-transparent.png" alt="Putting Edge Quebec" data-i18n-alt="brandAlt">
-        </a>
+        <img class="hero-logo" src="Putting-Edge-Quebec-Logo-transparent.png" alt="Putting Edge Quebec" data-i18n-alt="brandAlt">
         <div class="hero-copy">
           <h1 data-i18n="pageHeading">Quebec Locations</h1>
           <p class="hero-tagline" data-i18n="tagline">Glow-in-the-dark mini golf &amp; arcades</p>
         </div>
         <nav class="location-nav" aria-label="Jump to a location" data-i18n-aria-label="locationNavLabel">
-          <a href="#spheretech">Saint-Laurent</a>
+          <a href="#spheretech" data-i18n="saintLaurent">Saint-Laurent</a>
           <a href="#centropolis">Laval</a>
           <a href="#centre-ville" data-i18n="downtownMontreal">Downtown Montreal</a>
         </nav>
@@ -472,7 +483,6 @@
         title: "Putting Edge | Quebec Locations",
         description: "Discover Putting Edge's three Quebec locations: Spheretech, Centropolis and Centre-Ville. Book your glow-in-the-dark mini-golf visit.",
         languageNavLabel: "Choose language",
-        homeLink: "Putting Edge home",
         brandAlt: "Putting Edge Quebec",
         pageHeading: "Quebec Locations",
         tagline: "Glow-in-the-dark mini golf & arcades",
@@ -481,7 +491,7 @@
         priceInfoLabel: "Admission and booking information",
         admissionPrice: "Admission: $18.58 per person",
         bookingFee: "Tax & online booking fee included.",
-        saintLaurent: "Ville Saint-Laurent",
+        saintLaurent: "Saint-Laurent",
         addressSaintLaurent: "3500 Boul. De La Cote-Vertu, Suite 140, Saint-Laurent, QC H4R 2X7",
         addressCentropolis: "105 Promenade du Centropolis, Laval, QC H7T 0B3",
         addressCentreVille: "1259 Rue Guy, Montreal, QC H3H 2K5",
@@ -499,7 +509,6 @@
         title: "Putting Edge | Nos établissements au Québec",
         description: "Découvre les trois établissements Putting Edge au Québec : Spheretech, Centropolis et Centre-Ville. Réserve ta partie de mini-golf fluo.",
         languageNavLabel: "Choisir la langue",
-        homeLink: "Accueil de Putting Edge",
         brandAlt: "Putting Edge Québec",
         pageHeading: "Nos établissements au Québec",
         tagline: "Mini-golf fluo et arcades",
@@ -512,7 +521,7 @@
         addressSaintLaurent: "3500, boul. de la Côte-Vertu, bureau 140, Saint-Laurent, QC H4R 2X7",
         addressCentropolis: "105, promenade du Centropolis, Laval, QC H7T 0B3",
         addressCentreVille: "1259, rue Guy, Montréal, QC H3H 2K5",
-        bookNow: "Réserve ta partie",
+        bookNow: "Réserver une partie",
         hoursInfo: "Heures et infos",
         goodToKnow: "Bon à savoir",
         reservations: "On te recommande de réserver, mais tu peux aussi passer sans réservation, selon les dispos.",
@@ -543,12 +552,18 @@
       });
     }
 
+    function getSupportedLanguage(locale) {
+      const language = locale.toLowerCase().split("-")[0];
+      return language === "fr" || language === "en" ? language : null;
+    }
+
     document.querySelectorAll(".language-switch button").forEach((button) => {
       button.addEventListener("click", () => setLanguage(button.dataset.language));
     });
 
+    const requestedLanguage = getSupportedLanguage(new URLSearchParams(window.location.search).get("lang") || "");
     const preferredLocale = (navigator.languages && navigator.languages[0]) || navigator.language || "";
-    setLanguage(preferredLocale.toLowerCase().startsWith("fr") ? "fr" : "en");
+    setLanguage(requestedLanguage || getSupportedLanguage(preferredLocale) || "en");
   </script>
 </body>
 </html>
